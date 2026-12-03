@@ -122,10 +122,34 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--t2);font
 .sh{background:var(--cd);width:100%;border-radius:22px 22px 0 0;padding:8px 16px 18px;display:flex;flex-direction:column;gap:12px;transform:translateY(30px);transition:.2s;max-height:85%;overflow-y:auto}
 .shb.on .sh{transform:none}
 .sh:before{content:"";width:40px;height:4px;border-radius:2px;background:var(--in);align-self:center}
+
+/* ---------- responsive ---------- */
+.cd.flat{overflow-x:auto}
+.pnt,.pnx,.pnb{display:none}
+@media(max-height:640px) and (min-width:861px){body{align-items:flex-start}.ph{min-height:0;height:calc(100dvh - 32px)}}
+@media(max-width:860px){.ph{min-height:560px;height:min(800px,calc(100dvh - 32px))}.pn{width:min(100%,560px)}.pc .fl{width:100%}}
+/* real phones: fill the screen, presenter panel becomes a drawer */
+@media(max-width:520px){
+ body{display:block;padding:0;min-height:100dvh}
+ .ph{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg)}
+ .sb{display:none}
+ .push.on{top:calc(10px + env(safe-area-inset-top))}
+ .toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+ .pnt{display:grid;place-items:center;position:fixed;z-index:30;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;background:#12123A;color:#fff;box-shadow:0 6px 18px rgba(10,2,223,.35);cursor:pointer;opacity:.9}
+ .pnb{display:block;position:fixed;inset:0;z-index:40;background:rgba(18,18,58,.5);opacity:0;pointer-events:none;transition:.2s}
+ .pn{position:fixed;z-index:41;left:0;right:0;bottom:0;width:100%;max-height:85dvh;background:var(--pg);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+ body.pno .pn{transform:none}
+ body.pno .pnb{opacity:1;pointer-events:auto}
+ .pnx{display:grid;place-items:center;position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--pl);background:var(--pc);cursor:pointer}
+ .pn .brand{padding-right:40px}.pn .brand img{width:44px;height:44px}
+}
 </style></head>
 <body>
 
-<aside class="pn" aria-label="Presenter controls">
+<button class="pnt" id="pnt" aria-label="Open presenter controls" aria-controls="pn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></button>
+<div class="pnb" id="pnb"></div>
+<aside class="pn" id="pn" aria-label="Presenter controls">
+  <button class="pnx" id="pnx" aria-label="Close presenter controls">✕</button>
   <div class="brand"><img src="aclc.png" alt="ACLC College logo"><div><h1>GradeSync</h1><small>Clickable prototype · IT Capstone Project 1<br>BSIT · ACLC College of Mandaue</small></div></div>
   <div class="pc"><h4>Demo flows for the defense</h4>
     <button class="fl" data-flow="login"><em>1</em><div><b>Log in by role</b><span>Splash → login → role dashboard</span></div></button>
@@ -150,6 +174,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--t2);font
 </div>
 
 <script>
+/* presenter drawer (small screens) */
+(()=>{const b=document.body,set=o=>b.classList.toggle('pno',o);
+ document.getElementById('pnt').onclick=()=>set(true);
+ document.getElementById('pnx').onclick=document.getElementById('pnb').onclick=()=>set(false);
+ // close after picking a flow, demo login or role so the screen is visible
+ document.getElementById('pn').addEventListener('click',e=>{if(e.target.closest('.fl,.rr button,#dl button,#dl .lnk'))setTimeout(()=>set(false),0)});
+ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const r1=x=>Math.round(x*10)/10;
