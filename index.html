@@ -112,6 +112,47 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--t2);font
 .lh img{width:72px;height:72px;border-radius:50%;background:#fff}
 .lf{padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;flex:1}
 
+/* splash & login animations */
+.sp{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--b),#2A1FFF 55%,var(--bd));background-size:200% 200%;animation:grad 8s ease infinite}
+.sp>*{position:relative;z-index:1}
+.sp .bub{position:absolute;z-index:0;bottom:-80px;border-radius:50%;background:rgba(255,255,255,.12);animation:rise linear infinite}
+.sp .bub:nth-child(1){left:8%;width:40px;height:40px;animation-duration:7s}
+.sp .bub:nth-child(2){left:28%;width:18px;height:18px;animation-duration:5s;animation-delay:1s}
+.sp .bub:nth-child(3){left:55%;width:60px;height:60px;animation-duration:9s;animation-delay:.5s}
+.sp .bub:nth-child(4){left:78%;width:26px;height:26px;animation-duration:6s;animation-delay:2s}
+.sp .bub:nth-child(5){left:90%;width:14px;height:14px;animation-duration:4.5s;animation-delay:.2s}
+.sp .lg{position:relative;border-radius:50%}
+.sp .lg:before,.sp .lg:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:ring 2.4s ease-out infinite}
+.sp .lg:after{animation-delay:1.2s}
+.sp h1,.sp hr,.sp p,.sp small{opacity:0;animation:up .6s ease-out forwards}
+.sp h1{animation-delay:.35s}.sp hr{animation-delay:.5s}.sp p{animation-delay:.65s}.sp small{animation:up .6s ease-out .9s forwards,blink 1.8s ease-in-out 1.6s infinite}
+.lh{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--b),#2A1FFF,var(--bd));background-size:200% 200%;animation:grad 8s ease infinite}
+.lh>*{position:relative;z-index:1}
+.lh:before,.lh:after{content:"";position:absolute;z-index:0;border-radius:50%;background:rgba(255,255,255,.1)}
+.lh:before{width:160px;height:160px;top:-60px;left:-40px;animation:drift 7s ease-in-out infinite}
+.lh:after{width:110px;height:110px;bottom:-50px;right:-20px;animation:drift 6s ease-in-out infinite reverse}
+.lh img{animation:drop .7s cubic-bezier(.2,1.4,.4,1)}
+.lh h2,.lh small{opacity:0;animation:up .5s ease-out .25s forwards}.lh small{animation-delay:.35s}
+.lf>*{opacity:0;animation:up .5s ease-out forwards}
+.lf>:nth-child(1){animation-delay:.3s}.lf>:nth-child(2){animation-delay:.4s}.lf>:nth-child(3){animation-delay:.5s}.lf>:nth-child(4){animation-delay:.6s}.lf>:nth-child(5){animation-delay:.7s}.lf>:nth-child(6){animation-delay:.8s}
+.lf .btn:not(.s){position:relative;overflow:hidden;transition:transform .15s,background .2s}
+.lf .btn:not(.s):after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out 1.4s infinite}
+.lf .btn:active{transform:scale(.97)}
+.lf .fld input{transition:border-color .2s,box-shadow .2s}
+.lf.shake{animation:shake .4s}
+@keyframes grad{50%{background-position:100% 100%}}
+@keyframes rise{to{transform:translateY(-900px) scale(1.3);opacity:0}}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes drift{50%{transform:translate(20px,14px) scale(1.12)}}
+@keyframes drop{from{transform:translateY(-40px) scale(.6);opacity:0}}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+#app.sw{animation:sw .3s ease-out}
+@keyframes sw{from{opacity:0;transform:translateX(22px)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){.sp,.sp *,.lh,.lh *,.lh:before,.lh:after,.lf>*,.lf .btn:after,#app.sw{animation:none!important;opacity:1}}
+
 /* overlays */
 .toast{position:absolute;left:50%;bottom:78px;transform:translateX(-50%) translateY(8px);background:#12123A;color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;max-width:88%;text-align:center;z-index:9}.toast.on{opacity:1;transform:translateX(-50%)}
 .push{position:absolute;left:10px;right:10px;top:-120px;background:rgba(255,255,255,.97);color:var(--t);border-radius:18px;padding:11px 12px;display:flex;gap:10px;box-shadow:0 10px 30px rgba(18,18,58,.3);transition:top .35s cubic-bezier(.2,.9,.3,1.2);z-index:10;cursor:pointer}
@@ -162,7 +203,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{color:var(--t2);font
   <div class="pc"><h4>Jump to a role</h4><div class="rr" id="rr"></div></div>
   <div class="pc"><h4>Active rules (Table 3.5 · 3.6)</h4><div id="rules"></div>
     <small style="color:inherit;opacity:.7">Change these as the Admin (Settings). The at-risk list recalculates.</small></div>
-  <button class="lnk" onclick="location.reload()">↺ Reset demo data</button>
+  <button class="lnk" onclick="resetDemo()">↺ Reset demo data</button>
+  <small style="opacity:.7">Changes are saved in this browser, so a refresh keeps them.</small>
 </aside>
 
 <div class="ph" id="ph">
@@ -221,7 +263,7 @@ const RL={
  admin:{name:'Admin',sub:'Administrator / Registrar',mail:'registrar@aclc.edu',tabs:[['a_us','Users','ppl'],['a_sec','Sections','book'],['a_set','Settings','tun'],['a_rep','Reports','bar']]}};
 
 const st={s:'splash',role:'student',f:'all',done:new Set(),i:0,subj:1,term:2,method:'csv',csv:null,pv:null,
- code:'483921',codeExp:Date.now()+(23*3600+59*60+41)*1000,linked:true,fails:0,lockUntil:0,consent:false,rrole:'student',nextId:143,
+ code:'483921',codeExp:Date.now()+(23*3600+59*60+41)*1000,linked:true,fails:0,lockUntil:0,consent:false,pws:{},rrole:'student',nextId:143,
  q:'',uf:'All',accts:{},loginId:null,sch:{push:1,imm:1,rem:1,wk:1,term:1},rem:{'2026-00124':1,'2026-00131':1,'2026-00135':0},
  pref:{imm:1,rem:1,wk:1,push:1},grid:['18','','15','14','20','17','19','22'],
  imports:[['IT 101-A · Midterm','CSV upload · 42 rows · Oct 28 · 8:05 AM'],['IT 101-A · Prelim','Quick-entry grid · 42 rows · Sep 30']],
@@ -426,10 +468,11 @@ function toast(m){const t=$('#tt');t.textContent=m;t.classList.add('on');clearTi
 function push(title,body,goTo){$('#pt').textContent=title;$('#pb').textContent=body;$('#push').dataset.to=goTo||'';$('#push').classList.add('on');clearTimeout(pushT);pushT=setTimeout(()=>$('#push').classList.remove('on'),5000)}
 function sheet(html){$('#sh').innerHTML=html;$('#shb').classList.add('on')}
 function closeSheet(){$('#shb').classList.remove('on')}
-function go(k){st.s=k;draw();$('#app .bd')?.scrollTo(0,0)}
+function go(k){const prev=st.s;st.s=k;draw();$('#app .bd')?.scrollTo(0,0);
+ if(prev!==k){const A=$('#app');A.classList.remove('sw');void A.offsetWidth;A.classList.add('sw')}}
 function draw(){const A=$('#app'),s=st.s;
  $('#sb').classList.toggle('lt',false);
- if(s==='splash'){A.innerHTML=`<div class="sp" data-go="login"><img src="aclc.png" alt="ACLC College of Mandaue logo"><h1 style="font-size:32px">GradeSync</h1><hr><p>Grades, behavior and alerts<br>in one place.</p><small style="color:#fff;opacity:.7;margin-top:30px">Tap to continue · ACLC College of Mandaue</small></div>`;return side()}
+ if(s==='splash'){A.innerHTML=`<div class="sp" data-go="login"><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><i class="bub"></i><div class="lg"><img src="aclc.png" alt="ACLC College of Mandaue logo"></div><h1 style="font-size:32px">GradeSync</h1><hr><p>Grades, behavior and alerts<br>in one place.</p><small style="color:#fff;opacity:.7;margin-top:30px">Tap to continue · ACLC College of Mandaue</small></div>`;return side()}
  if(s==='login'){A.innerHTML=`<div class="lh"><img src="aclc.png" alt="ACLC logo"><h2>GradeSync</h2><small>ACLC College of Mandaue</small></div><div class="lf"><div><h2>Welcome back</h2><small>Log in with your Student ID, email or mobile number. Your dashboard opens based on your account’s role.</small></div>
  ${fld('Student ID, email or mobile number','u',st.loginId??RL[st.role].mail)}${fld('Password','pw','gradesync','password')}
  ${btn('Log in','login')}${btn('Create an account','go:reg','s')}<small style="text-align:center">By continuing, you agree to the <button class="lnk" data-act="privacy">Data Privacy Notice</button> (RA 10173).</small></div>`;return side()}
@@ -443,7 +486,7 @@ function draw(){const A=$('#app'),s=st.s;
  const unread=st.role==='student'?st.snot.filter(x=>x.u).length:st.role==='parent'&&st.linked?st.pnot.filter(x=>x.u).length:0;
  A.innerHTML=`<div class="hd">${v.b?`<button class="ib" data-go="${v.b}" aria-label="Back">${ico('bk',24)}</button><span class="tt">${v.t}</span>`:`<img class="logo" src="aclc.png" alt="ACLC"><span class="tt">${v.t}<small>${R.sub}</small></span>`}${al?`<button class="ib" data-go="${al[0]}" aria-label="Notifications">${ico('bell',24)}${unread?`<span class="bdg">${unread}</span>`:''}</button>`:''}<button class="ib" data-go="login" title="Log out" aria-label="Log out">${ico('out',22)}</button></div><div class="bd">${v.r()}</div><nav class="nav">${R.tabs.map(([k,n,i])=>`<button class="${k===v.tab?'on':''}" data-go="${k}"><i>${ico(i)}</i>${n}</button>`).join('')}</nav>`;
  side()}
-function side(){$('#dl').innerHTML=Object.keys(RL).map(r=>`<button class="lnk kv" data-fill="${r}"><span style="text-transform:capitalize">${r}</span><b>${RL[r].mail}</b></button>`).join('');
+function side(){$('#dl').innerHTML=Object.keys(RL).map(r=>`<button class="lnk kv" data-fill="${r}"><span style="text-transform:capitalize">${r}</span><b>${RL[r].mail}</b></button>`).join('')+'<small style="color:inherit;opacity:.7">Password for all demo accounts: <b>gradesync</b></small>';
  $('#rr').innerHTML=Object.keys(RL).map(r=>`<button class="${st.role===r&&!['splash','login','reg'].includes(st.s)?'on':''}" data-role="${r}">${r}</button>`).join('');
  const fr=flagged();
  $('#rules').innerHTML=[['Passing mark',T.pass],['Weights',`${T.cw}% class work / ${100-T.cw}% exam`],['Grade drop',`≥ ${T.drop} pts`],['Low scores',`${T.low} in a row`],['Missing / late',`≥ ${T.miss}`],['Absences / lates',`≥ ${T.abs}`],['Reminders','Daily · max 2 · 7 days'],['IT 101-A flags',`${fr.filter(x=>x.e.lab==='r').length} At-Risk · ${fr.filter(x=>x.e.lab==='a').length} Attention`]].map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}
@@ -453,9 +496,11 @@ const home=()=>RL[st.role].tabs[0][0];
 function act(a,el){const[k,...rest]=a.split(':'),x=rest.join(':');
  switch(k){
  case 'role':st.role=Object.keys(RL)[+x];draw();break;
- case 'login':{const u=$('#u').value.trim().toLowerCase();if(!u||!$('#pw').value)return toast('Enter your Student ID or email and password');
+ case 'login':{const u=$('#u').value.trim().toLowerCase();const shk=()=>{const f=$('.lf');if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}};
+  if(!u||!$('#pw').value){shk();return toast('Enter your Student ID or email and password')}
   const r=Object.keys(RL).find(k=>RL[k].mail.toLowerCase()===u)||st.accts[u];
-  if(!r)return toast('No account found with that Student ID, email or mobile number');
+  if(!r)return shk(),toast('No account found with that Student ID, email or mobile number');
+  if($('#pw').value!==(st.pws[u]||'gradesync'))return shk(),toast('Incorrect password. Please try again.');
   st.role=r;st.loginId=null;go(home());toast(`Logged in as ${RL[r].name} · ${r[0].toUpperCase()+r.slice(1)}`);break}
  case 'toast':toast(x);break;
  case 'privacy':sheet(`<h2>Data Privacy Notice</h2><small>Republic Act No. 10173 · Data Privacy Act of 2012</small><span>GradeSync collects only what is needed for grades, behavior monitoring and notifications: your name, Student ID, course, email or mobile number (used only for login), scores, attendance and submission status.</span><span>Access is role-based: students see only their own records, parents/guardians only a linked child, and teachers only their own classes. Every grade edit is logged.</span><span>Data is stored in a secure online database and is not shared outside ACLC College of Mandaue.</span>${btn('I understand','close')}`);break;
@@ -467,8 +512,8 @@ function act(a,el){const[k,...rest]=a.split(':'),x=rest.join(':');
   if(!fn||!em)return toast('Please fill in your name and email or mobile number');
   if(pw.length<8)return toast('Password must be at least 8 characters');
   if(!st.consent)return toast('Please agree to the Data Privacy Notice to continue');
-  if(st.rrole==='student'){const id=`2026-${String(st.nextId++).padStart(5,'0')}`;st.accts[id]='student';st.loginId=id;sheet(`<div style="text-align:center"><div style="width:70px;height:70px;margin:6px auto;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center">${ico('chk',40)}</div><h2>Account created</h2><small>Your Student ID was generated automatically.</small></div><div class="code"><small>YOUR STUDENT ID</small><h1 style="font-size:30px;letter-spacing:2px">${id}</h1></div><small>Use it to log in and share it with your parent/guardian when linking.</small>${btn('Continue to log in','regdone')}`)}
-  else{st.accts[em.toLowerCase()]=st.rrole;st.loginId=em;toast(['teacher','admin'].includes(st.rrole)?'Account created · waiting for approval':'Account created · you can now log in');st.role=st.rrole;go('login')}
+  if(st.rrole==='student'){const id=`2026-${String(st.nextId++).padStart(5,'0')}`;st.accts[id]='student';st.pws[id.toLowerCase()]=pw;st.loginId=id;sheet(`<div style="text-align:center"><div style="width:70px;height:70px;margin:6px auto;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center">${ico('chk',40)}</div><h2>Account created</h2><small>Your Student ID was generated automatically.</small></div><div class="code"><small>YOUR STUDENT ID</small><h1 style="font-size:30px;letter-spacing:2px">${id}</h1></div><small>Use it to log in and share it with your parent/guardian when linking.</small>${btn('Continue to log in','regdone')}`)}
+  else{st.accts[em.toLowerCase()]=st.rrole;st.pws[em.toLowerCase()]=pw;st.loginId=em;toast(['teacher','admin'].includes(st.rrole)?'Account created · waiting for approval':'Account created · you can now log in');st.role=st.rrole;go('login')}
   break}
  case 'regdone':closeSheet();st.role='student';go('login');break;
  /* teacher */
@@ -543,5 +588,17 @@ function flow(k){closeSheet();$('#push').classList.remove('on');
 /* ---------- clock & countdown ---------- */
 function tick(){$('#clk').textContent=now();const c=$('#cdl');if(c){const l=st.codeExp-Date.now();c.textContent=l>0?'Expires in '+fmtLeft(l):'Expired · generate a new code'}}
 setInterval(tick,1000);tick();
+/* ---------- save demo changes in this browser ---------- */
+const SK='gradesync-demo-v1';
+let resetting=false;
+function resetDemo(){resetting=true;try{localStorage.removeItem(SK)}catch(e){}location.reload()}
+function save(){if(resetting)return;try{const{s,h,csv,pv,q,...keep}=st;
+ localStorage.setItem(SK,JSON.stringify({st:{...keep,done:[...st.done]},T,ROSTER,USERS}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(SK)||'null');if(!d)return;
+ Object.assign(st,d.st,{done:new Set(d.st.done||[]),pws:d.st.pws||{}});Object.assign(T,d.T);
+ d.ROSTER.forEach((r,i)=>ROSTER[i]&&Object.assign(ROSTER[i],r));USERS.splice(0,USERS.length,...d.USERS)}catch(e){}}
+load();
+['click','change','input'].forEach(t=>document.addEventListener(t,()=>setTimeout(save,0)));
+addEventListener('pagehide',save);
 draw();setTimeout(()=>{if(st.s==='splash')go('login')},2200);
 </script></body></html>
