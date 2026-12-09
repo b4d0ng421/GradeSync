@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GradeSync – Scan to Test · Poster</title>
+<link rel="icon" href="aclc.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 portrait;margin:0}
+:root{--b:#0A02DF;--bd:#0700A8;--b2:#2A1FFF;--rd:#EF0100;--ink:#12123A;--t2:#585C7A;--bs:#E9E8FF;--ln:#E0E2F0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0}
+body{background:#D9DCEE;font:14px/1.45 Roboto,system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;padding:24px}
+.poster{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(10,2,223,.25)}
+h1,h2,h3{font-family:Poppins,sans-serif;margin:0;line-height:1.1}
+
+/* ---------- header ---------- */
+.top{flex:none;position:relative;background:linear-gradient(150deg,var(--b) 0%,var(--b2) 55%,var(--bd) 100%);color:#fff;padding:10mm 14mm 23mm;border-radius:0 0 20mm 20mm;overflow:hidden}
+.top .c{position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.top .c1{width:95mm;height:95mm;top:-40mm;right:-25mm}
+.top .c2{width:50mm;height:50mm;bottom:-18mm;left:-14mm;background:rgba(255,255,255,.06)}
+.top .c3{width:14mm;height:14mm;top:22mm;right:62mm;background:rgba(255,255,255,.14)}
+.brand{position:relative;display:flex;align-items:center;gap:4mm}
+.brand img{width:17mm;height:17mm;border-radius:50%;background:#fff;padding:.6mm;box-shadow:0 3mm 8mm rgba(0,0,0,.25)}
+.brand b{display:block;font:600 13pt Poppins}
+.brand span{font-size:9.5pt;opacity:.85}
+.title{position:relative;margin-top:6mm}
+.kick{display:inline-block;background:var(--rd);color:#fff;font:700 9pt Poppins;letter-spacing:.14em;text-transform:uppercase;padding:1.4mm 3.6mm;border-radius:99px}
+.title h1{font-size:46pt;font-weight:800;letter-spacing:-.01em}
+.title p{margin:2mm 0 0;font-size:13.5pt;opacity:.92;max-width:150mm}
+.bar{width:16mm;height:1.6mm;background:var(--rd);border-radius:1mm;margin-top:3mm}
+.brand .kick{margin-left:auto;align-self:center}
+
+/* ---------- QR card ---------- */
+.qrwrap{flex:none;position:relative;z-index:2;margin:-17mm auto 0;display:flex;gap:9mm;align-items:center;background:#fff;border-radius:9mm;padding:6.5mm 9mm;width:182mm;box-shadow:0 6mm 18mm rgba(10,2,223,.18);border:.4mm solid var(--ln)}
+.qr{position:relative;flex:none;width:66mm;height:66mm;padding:4mm;border-radius:6mm;background:#fff;border:1mm solid var(--b)}
+.qr svg{display:block;width:100%;height:100%}
+.qr .logo{position:absolute;left:50%;top:50%;width:14mm;height:14mm;transform:translate(-50%,-50%);border-radius:50%;background:#fff;padding:1.2mm;box-shadow:0 0 0 1.4mm #fff}
+.qr .logo img{width:100%;height:100%;display:block}
+.corner{position:absolute;width:9mm;height:9mm;border:1.2mm solid var(--rd)}
+.corner.tl{top:-3.5mm;left:-3.5mm;border-right:0;border-bottom:0;border-radius:3mm 0 0 0}
+.corner.tr{top:-3.5mm;right:-3.5mm;border-left:0;border-bottom:0;border-radius:0 3mm 0 0}
+.corner.bl{bottom:-3.5mm;left:-3.5mm;border-right:0;border-top:0;border-radius:0 0 0 3mm}
+.corner.br{bottom:-3.5mm;right:-3.5mm;border-left:0;border-top:0;border-radius:0 0 3mm 0}
+.qrtxt h2{font-size:22pt;color:var(--b)}
+.qrtxt p{margin:2.5mm 0 0;font-size:11pt;color:var(--t2)}
+.url{margin-top:4mm;display:inline-block;background:var(--bs);color:var(--b);font:500 10.5pt Roboto;padding:2.2mm 4mm;border-radius:3mm;word-break:break-all}
+.pills{display:flex;flex-wrap:nowrap;gap:1.6mm;margin-top:3.5mm}
+.pills span{white-space:nowrap;font:500 8.5pt Roboto;color:var(--ink);border:.35mm solid var(--ln);border-radius:99px;padding:1.2mm 3.2mm}
+
+/* ---------- body ---------- */
+.body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:5mm 7mm;padding:7mm 14mm 0}
+.sec h3{font-size:12.5pt;display:flex;align-items:center;gap:2.5mm;margin-bottom:3mm}
+.sec h3:before{content:"";width:2.4mm;height:6mm;border-radius:1mm;background:var(--rd)}
+.steps{display:flex;flex-direction:column;gap:2.5mm}
+.step{display:flex;gap:3.5mm;align-items:flex-start}
+.step em{flex:none;width:8mm;height:8mm;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font:700 11pt Poppins;font-style:normal}
+.step b{display:block;font-size:11pt}
+.step span{font-size:9.5pt;color:var(--t2);line-height:1.35;display:block}
+.acc{border:.4mm solid var(--ln);border-radius:5mm;overflow:hidden}
+.acc div{display:flex;justify-content:space-between;align-items:center;padding:2.2mm 4mm;font-size:10pt}
+.acc div+div{border-top:.3mm solid var(--ln)}
+.acc i{font-style:normal;font:600 8.5pt Poppins;text-transform:uppercase;letter-spacing:.06em;color:var(--b);background:var(--bs);padding:.8mm 2.4mm;border-radius:2mm;min-width:20mm;text-align:center}
+.acc code{font:500 10pt ui-monospace,Consolas,monospace}
+.acc .pw{background:var(--ink);color:#fff}.acc .pw i{background:var(--rd);color:#fff}
+.flows{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm}
+.flow{background:var(--bs);border-radius:5mm;padding:3.5mm 4mm;display:flex;flex-direction:column;gap:1.5mm}
+.flow svg{width:7mm;height:7mm;color:var(--b)}
+.flow b{font:600 10pt Poppins}
+.flow span{font-size:8.8pt;color:var(--t2);line-height:1.35}
+
+/* ---------- footer ---------- */
+.foot{flex:none;margin-top:auto;background:var(--ink);color:#fff;padding:5mm 14mm;display:flex;justify-content:space-between;align-items:center;font-size:9.5pt}
+.foot b{font-family:Poppins}
+.foot .dots{display:flex;gap:1.6mm}.foot .dots i{width:2.2mm;height:2.2mm;border-radius:50%;background:#fff;opacity:.35}.foot .dots i:first-child{background:var(--rd);opacity:1}
+
+.tip{position:fixed;right:16px;bottom:16px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:500 14px Roboto;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media print{body{background:none;padding:0;display:block}.poster{box-shadow:none}.tip{display:none}}
+@media screen and (max-width:860px){body{padding:0;overflow-x:auto;justify-content:flex-start}}
+</style></head>
+<body>
+<button class="tip" onclick="print()">🖨 Print / Save as PDF</button>
+
+<main class="poster">
+  <header class="top">
+    <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i>
+    <div class="brand"><img src="aclc.png" alt="ACLC College of Mandaue logo"><div><b>ACLC College of Mandaue</b><span>BSIT · IT Capstone Project 1</span></div><span class="kick">Live prototype · Try it now</span></div>
+    <div class="title">
+      <h1>GradeSync</h1>
+      <p>Grades, behavior and alerts in one place.</p>
+      <div class="bar"></div>
+    </div>
+  </header>
+
+  <section class="qrwrap">
+    <div class="qr">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <svg role="img" aria-label="QR code linking to b4d0ng421.github.io/GradeSync" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#12123a" d="M0 0.5h7m1 0h1m3 0h6m4 0h3m3 0h1m1 0h7m-37 1h1m5 0h1m1 0h1m1 0h1m1 0h8m5 0h3m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h5m1 0h1m5 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m8 0h1m3 0h2m4 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m1 0h3m1 0h3m1 0h2m3 0h1m2 0h1m1 0h1m-27 1h3m1 0h1m1 0h1m1 0h1m1 0h3m3 0h2m1 0h1m1 0h2m4 0h3m2 0h3m-35 1h4m1 0h1m1 0h3m1 0h3m1 0h2m1 0h2m3 0h4m4 0h1m1 0h1m-36 1h3m1 0h1m1 0h3m4 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h3m1 0h3m-37 1h1m1 0h1m2 0h1m1 0h1m2 0h4m2 0h1m7 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-37 1h2m2 0h4m1 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m-34 1h1m1 0h3m2 0h2m1 0h1m2 0h1m3 0h1m1 0h3m4 0h3m1 0h1m1 0h3m-35 1h4m1 0h2m2 0h1m1 0h1m3 0h4m1 0h10m1 0h2m2 0h1m-37 1h3m4 0h5m2 0h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m3 0h1m-33 1h1m1 0h3m2 0h1m1 0h3m3 0h1m1 0h2m1 0h3m3 0h3m1 0h3m-36 1h2m1 0h1m3 0h1m2 0h1m1 0h1m2 0h2m3 0h1m1 0h1m5 0h1m3 0h1m-34 1h1m1 0h1m3 0h1m4 0h1m6 0h2m5 0h1m1 0h2m2 0h3m1 0h2m-35 1h2m4 0h1m3 0h1m1 0h1m1 0h2m3 0h4m2 0h1m1 0h3m-31 1h4m1 0h3m2 0h1m1 0h4m2 0h2m1 0h1m1 0h4m1 0h8m-37 1h1m7 0h4m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m5 0h1m3 0h2m-37 1h2m2 0h3m2 0h8m3 0h1m4 0h3m1 0h1m5 0h2m-33 1h2m1 0h1m1 0h1m3 0h2m1 0h3m2 0h5m3 0h1m1 0h1m3 0h2m-37 1h3m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m3 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h5m-37 1h2m1 0h3m2 0h1m1 0h4m1 0h1m3 0h4m4 0h1m2 0h2m1 0h2m-35 1h1m1 0h1m3 0h2m2 0h2m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m-37 1h1m1 0h1m1 0h2m2 0h2m6 0h2m2 0h1m2 0h1m3 0h1m1 0h1m1 0h2m3 0h1m-37 1h1m2 0h6m2 0h2m4 0h5m1 0h3m1 0h10m-29 1h2m2 0h1m7 0h2m1 0h1m1 0h4m3 0h1m-33 1h7m7 0h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m2 0h1m5 0h1m1 0h2m7 0h3m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m1 0h3m1 0h1m2 0h8m1 0h3m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-35 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m5 0h2m6 0h2m3 0h2m1 0h1m-37 1h1m5 0h1m2 0h3m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h7m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2m3 0h4m5 0h4"/></svg>
+      <div class="logo"><img src="aclc.png" alt=""></div>
+    </div>
+    <div class="qrtxt">
+      <h2>Scan to test<br>on your phone</h2>
+      <p>Open your phone camera and point it at the code. The app opens in your browser — no download or sign-up needed.</p>
+      <span class="url">b4d0ng421.github.io/GradeSync</span>
+      <div class="pills"><span>📱 Any phone</span><span>⚡ No install</span><span>🔒 Sample data only</span></div>
+    </div>
+  </section>
+
+  <section class="body">
+    <div class="sec">
+      <h3>How to test</h3>
+      <div class="steps">
+        <div class="step"><em>1</em><div><b>Scan the QR code</b><span>Tap the link that pops up on your camera.</span></div></div>
+        <div class="step"><em>2</em><div><b>Log in with a demo account</b><span>Use any account on the right.</span></div></div>
+        <div class="step"><em>3</em><div><b>Explore freely</b><span>Changes stay on your phone only.</span></div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h3>Demo accounts</h3>
+      <div class="acc">
+        <div><i>Teacher</i><code>santos@aclc.edu</code></div>
+        <div><i>Student</i><code>2026-00123</code></div>
+        <div><i>Parent</i><code>maria.dc@email.com</code></div>
+        <div><i>Admin</i><code>registrar@aclc.edu</code></div>
+        <div class="pw"><i>Password</i><code>gradesync</code></div>
+      </div>
+    </div>
+
+    <div class="sec flows">
+      <h3 style="grid-column:1/-1;margin-bottom:0">Things to try</h3>
+      <div class="flow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg><b>Import grades</b><span>Teacher · upload the sample CSV; errors are caught.</span></div>
+      <div class="flow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><b>At-risk list</b><span>Teacher · see who is flagged and why.</span></div>
+      <div class="flow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg><b>Link a parent</b><span>Parent · use a Student ID and one-time code.</span></div>
+      <div class="flow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg><b>Change the rules</b><span>Admin · adjust thresholds, list recalculates.</span></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><b>GradeSync</b> · Clickable prototype for the capstone defense</span>
+    <span class="dots"><i></i><i></i><i></i></span>
+  </footer>
+</main>
+</body></html>
